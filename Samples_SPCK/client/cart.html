@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf4">
+  <meta name="description" content="Xem giỏ hàng và hoàn tất đặt hàng tại My Empire.">
+  <title>Giỏ hàng | My Empire</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Liên kết CSS -->
+  <link href="./src/css/header-footer.css" rel="stylesheet">
+  <link rel="stylesheet" href="./src/css/cart.css">
+</head>
+
+<body>
+  <!-- ============= HEADER =============== -->
+  <header id="site-header"></header>
+
+  <!-- ============= MAIN CONTENT =============== -->
+  <main class="cart-page">
+    <div class="container cart-container">
+      <div class="cart-heading">
+        <div>
+          <span class="cart-kicker"><i class="bi bi-bag-heart" aria-hidden="true"></i> MY EMPIRE CHECKOUT</span>
+          <h1>Giỏ hàng <span>của bạn</span></h1>
+          <p>Thêm niềm vui vào giỏ và chuẩn bị cho bé một cuộc phiêu lưu mới.</p>
+        </div>
+        <a class="continue-shopping" href="products.html"><i class="bi bi-arrow-left" aria-hidden="true"></i> Tiếp tục mua sắm</a>
+      </div>
+
+      <div class="cart-feedback" id="cart-feedback" role="status" aria-live="polite" hidden></div>
+
+      <div class="cart-layout">
+        <section class="cart-items-panel" aria-labelledby="cart-items-title">
+          <div class="cart-panel-heading">
+            <div>
+              <span class="panel-eyebrow">GIỎ HÀNG CỦA BẠN</span>
+              <h2 id="cart-items-title">Sản phẩm <span id="cart-item-count">0</span></h2>
+            </div>
+            <button type="button" class="clear-cart-button" id="clear-cart-button" hidden>
+              <i class="bi bi-trash3" aria-hidden="true"></i> Xóa tất cả
+            </button>
+          </div>
+          <div id="cart-items" class="cart-items" aria-live="polite" aria-busy="false"></div>
+          <div class="cart-assurance">
+            <i class="bi bi-shield-check" aria-hidden="true"></i>
+            <span>Thông tin đặt hàng được bảo vệ an toàn.</span>
+          </div>
+        </section>
+
+        <aside class="checkout-panel" aria-labelledby="checkout-title">
+          <div class="checkout-title">
+            <span class="checkout-icon"><i class="bi bi-receipt" aria-hidden="true"></i></span>
+            <div>
+              <span class="panel-eyebrow">HOÀN TẤT ĐƠN HÀNG</span>
+              <h2 id="checkout-title">Thông tin thanh toán</h2>
+            </div>
+          </div>
+
+          <div class="customer-card" id="customer-card">
+            <div class="customer-avatar" id="customer-avatar" aria-hidden="true">M</div>
+            <div class="customer-info">
+              <strong id="customer-name">Khách hàng</strong>
+              <span id="customer-email">Đang tải thông tin tài khoản...</span>
+            </div>
+            <a href="account.html" class="customer-edit" aria-label="Cập nhật tài khoản" title="Cập nhật tài khoản">
+              <i class="bi bi-pencil-square" aria-hidden="true"></i>
+            </a>
+          </div>
+          <p class="auth-hint" id="auth-hint" hidden>
+            <i class="bi bi-info-circle" aria-hidden="true"></i>
+            Vui lòng <a href="account.html">đăng nhập</a> để đặt hàng và lưu đơn theo tài khoản của bạn.
+          </p>
+
+          <form id="checkout-form" novalidate>
+            <div class="checkout-fields">
+              <div class="checkout-field">
+                <label for="checkout-phone">Số điện thoại nhận hàng <span>*</span></label>
+                <div class="checkout-input">
+                  <i class="bi bi-telephone" aria-hidden="true"></i>
+                  <input id="checkout-phone" name="phone" type="tel" autocomplete="tel"
+                    placeholder="Ví dụ: 0912 345 678" required>
+                </div>
+              </div>
+              <div class="checkout-field">
+                <label for="checkout-address">Địa chỉ giao hàng <span>*</span></label>
+                <div class="checkout-input">
+                  <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                  <input id="checkout-address" name="address" type="text" autocomplete="street-address"
+                    placeholder="Số nhà, đường, phường/xã, tỉnh/thành" maxlength="250" required>
+                </div>
+              </div>
+              <div class="checkout-field">
+                <label for="checkout-note">Ghi chú <span class="optional-label">Không bắt buộc</span></label>
+                <textarea id="checkout-note" name="note" rows="2" maxlength="500"
+                  placeholder="Lưu ý khi giao hàng (nếu có)"></textarea>
+              </div>
+            </div>
+
+            <fieldset class="payment-methods">
+              <legend>Hình thức thanh toán</legend>
+              <label class="payment-option">
+                <input type="radio" name="payment-method" value="cod" checked>
+                <span class="payment-radio" aria-hidden="true"></span>
+                <span class="payment-option-icon"><i class="bi bi-cash-coin" aria-hidden="true"></i></span>
+                <span class="payment-option-copy"><strong>Thanh toán khi nhận hàng</strong><small>COD · Trả tiền khi nhận</small></span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment-method" value="card">
+                <span class="payment-radio" aria-hidden="true"></span>
+                <span class="payment-option-icon card-icon"><i class="bi bi-credit-card-2-front" aria-hidden="true"></i></span>
+                <span class="payment-option-copy"><strong>Thẻ ngân hàng</strong><small>Thanh toán thẻ mô phỏng</small></span>
+              </label>
+            </fieldset>
+
+            <div id="card-details" class="card-details" hidden>
+              <div class="demo-payment-note">
+                <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+                <span>Chế độ mô phỏng để kiểm tra biểu mẫu, không kết nối cổng thanh toán. <strong>Không nhập thông tin thẻ thật.</strong></span>
+              </div>
+              <div class="checkout-field">
+                <label for="cardholder-name">Tên chủ thẻ <span>*</span></label>
+                <div class="checkout-input">
+                  <i class="bi bi-person-vcard" aria-hidden="true"></i>
+                  <input id="cardholder-name" name="cardholder" type="text" autocomplete="cc-name"
+                    placeholder="NGUYEN VAN A" maxlength="80">
+                </div>
+              </div>
+              <div class="checkout-field">
+                <label for="card-number">Số thẻ thử nghiệm <span>*</span></label>
+                <div class="checkout-input">
+                  <i class="bi bi-credit-card" aria-hidden="true"></i>
+                  <input id="card-number" name="card-number" type="text" inputmode="numeric"
+                    autocomplete="off" placeholder="Chỉ nhập số thẻ thử nghiệm" maxlength="23">
+                </div>
+              </div>
+              <div class="card-short-fields">
+                <div class="checkout-field">
+                  <label for="card-expiry">Ngày hết hạn <span>*</span></label>
+                  <div class="checkout-input">
+                    <i class="bi bi-calendar-event" aria-hidden="true"></i>
+                    <input id="card-expiry" name="card-expiry" type="text" inputmode="numeric"
+                      autocomplete="off" placeholder="MM/YY" maxlength="5">
+                  </div>
+                </div>
+                <div class="checkout-field">
+                  <label for="card-cvv">CVV thử nghiệm <span>*</span></label>
+                  <div class="checkout-input">
+                    <i class="bi bi-lock" aria-hidden="true"></i>
+                    <input id="card-cvv" name="card-cvv" type="password" inputmode="numeric"
+                      autocomplete="off" placeholder="•••" maxlength="4">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="order-summary">
+              <div class="summary-row"><span>Tạm tính</span><strong id="subtotal-value">0 ₫</strong></div>
+              <div class="summary-row"><span>Phí vận chuyển</span><strong class="shipping-value">Miễn phí</strong></div>
+              <div class="summary-total"><span>Tổng cộng</span><strong id="total-value">0 ₫</strong></div>
+              <p class="summary-note">Đã bao gồm thuế. Phí giao hàng sẽ được xác nhận khi xử lý đơn.</p>
+            </div>
+            <p class="checkout-message" id="checkout-message" aria-live="polite"></p>
+            <button class="place-order-button" id="place-order-button" type="submit" disabled>
+              <span>Đặt hàng</span><i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </button>
+            <p class="secure-note"><i class="bi bi-lock-fill" aria-hidden="true"></i> Thanh toán an toàn cùng My Empire</p>
+          </form>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal fade" id="remove-item-modal" tabindex="-1" aria-labelledby="remove-item-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content remove-modal-content">
+        <div class="modal-body text-center">
+          <span class="remove-modal-icon"><i class="bi bi-trash3" aria-hidden="true"></i></span>
+          <h2 id="remove-item-title">Xóa sản phẩm?</h2>
+          <p id="remove-item-description">Sản phẩm sẽ được xóa khỏi giỏ hàng của bạn.</p>
+          <div class="remove-modal-actions">
+            <button type="button" class="cancel-remove-button" data-bs-dismiss="modal">Giữ lại</button>
+            <button type="button" class="confirm-remove-button" id="confirm-remove-button">Xóa sản phẩm</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============= FOOTER =============== -->
+  <footer id="site-footer"></footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Liên kết JS -->
+  <script src="src/js/header-footer.js"></script>
+  <script type="module" src="./src/js/cart.js"></script>
+</body>
+
+</html>

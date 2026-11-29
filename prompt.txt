@@ -72,3 +72,144 @@ Nội dung:
     "createdAt": "2026-11-01",
     "updatedAt": "2026-11-20"
 }
+
+======================= USER =======================
+Xây dựng header & footer (của user) cho website bán đồ chơi My Empire
+
+Yêu cầu:
+- Chỉ dùng HTML, CSS, Bootstrap, JS
+- Có responsive (PC - Tablet - mobile) 
+- Gửi tách riêng file HTML, CSS, JS
+- Sử dụng tone màu phù hợp với phong cách hiện đại
+- Viết đầy đủ hiệu ứng cho các thành phần trên giao diện
+- Đảm bảo website hiển thị được font chữ tiếng Việt, không lỗi font
+- Đảm bảo CSS cho cả giao diện darkmode - lightmode
+
+Nội dung: 
+- File html chỉ ghi thẻ header & footer
+- Toàn bộ nội dung của header, footer được tạo ra từ file js (chung 1 file)
+- Header
+	+ Logo (ảnh hình tròn) và tên website "My Empire" hiển thị phía bên trái
+	+ Menu điều hướng quản lý: Trang chủ, Sản phẩm, Giới thiệu, Dịch vụ, Giỏ hàng (icon), Tài khoản (icon)
+    + Toggle điều chỉnh darkmode - lightmode
+- Footer: tự tạo nội dung phù hợp
+
+-------------------------------------------------------
+Xây dựng main content trang account (của user) cho website bán đồ chơi My Empire
+
+Yêu cầu:
+- Chỉ dùng HTML, CSS, Bootstrap, JS
+- Có responsive (PC - Tablet - mobile) 
+- Gửi tách riêng file HTML, CSS, JS
+- Sử dụng tone màu phù hợp với phong cách hiện đại
+- Viết đầy đủ hiệu ứng cho các thành phần trên giao diện
+- Đảm bảo website hiển thị được font chữ tiếng Việt, không lỗi font
+- Đảm bảo CSS cho cả giao diện darkmode - lightmode
+
+Nội dung: 
+- Sử dụng Firebase Auth và Firebase Firestore để thực hiện các chức năng
+- Gồm có 3 phần chính: đăng ký - đăng nhập - hiển thị thông tin tài khoản (đăng xuất). Chỉ hiện 1 trong 3 phần lên màn hình trong 1 thời điểm, có nút để chuyển giữa các phần. 
+- Mặc định khi mở trang, kiểm tra xem có ai đang đăng nhập không (biến current_user trong localStorage, firebase, ...)
+	+ Nếu có thông tin: hiện trang thông tin
+	+ Nếu chưa có biến / chưa có thông tin: hiện trang login
+- Phần đăng ký:
+	+ Gồm các thông tin (đảm bảo đủ thông tin):
+		. username: ít nhất 3 ký tự, không trùng với username đã có
+		. email: đúng định dạng, không trùng email đã đăng ký
+		. sdt: dùng regex validate theo kiểu sđt Việt Nam
+		. dob: đảm bảo ít 13 tuổi
+		. password: ít nhất 6 ký tự, có ký tự viết hoa, viết thường, số
+		. confirm password: giống password
+		. checkbox: i agree with Terms and conditions...
+		. 1 thẻ p để hiện thông báo lỗi / thành công
+		. 1 nút chuyển sang đăng nhập
+	+ Khi đăng ký thành công thì lưu tài khoản vào firebase auth, firebase firestore danh sách users trong localStorage, chuyển sang đăng nhập
+- Phần đăng nhập:
+	+ Gồm các thông tin (đảm bảo đủ thông tin):
+		. email: đúng định dạng, không trùng email đã đăng ký
+		. password: ít nhất 6 ký tự, có ký tự viết hoa, viết thường, số
+		. 1 thẻ p để hiện thông báo lỗi / thành công
+		. 1 nút chuyển sang đăng ký
+	+ Kiểm tra thông tin ở Firebase Auth
+	+ Nếu đăng nhập thành công thì lưu thông tin người dùng hiện tại + thời gian đăng nhập vào biến current_users ở localStorage, chuyển sang màn hình hiển thị thông tin
+	+ Nút đăng nhập bằng Google (sử dụng firebase auth)
+
+- Phần hiển thị thông tin:
+	+ Lấy thông tin current_user trong localStorage (hoặc firebase): userrname, email, sđt, dob, last_login và hiển thị lên màn hình
+	+ Có nút đăng xuất. Khi ấn đăng xuất thì về lại trang login
+    + Có chức năng sửa thông tin và lưu lại vào firebase
+- tự điều chỉnh chức năng và giao diện cho phù hợp
+
+-------------------------------------------------------------
+Xây dựng main content trang product (của user) cho website bán đồ chơi My Empire
+
+Yêu cầu:
+- Chỉ dùng HTML, CSS, Bootstrap, JS
+- Có responsive (PC - Tablet - mobile) 
+- Gửi tách riêng file HTML, CSS, JS
+- Sử dụng tone màu phù hợp với phong cách hiện đại
+- Viết đầy đủ hiệu ứng cho các thành phần trên giao diện
+- Đảm bảo website hiển thị được font chữ tiếng Việt, không lỗi font
+- Đảm bảo CSS cho cả giao diện darkmode - lightmode
+
+Nội dung: 
+
+Nội dung & chức năng : 
+-có thanh tìm kiếm theo tên (mặc định hiển thị tất cả sản phẩm nếu không nhập nội dung)
+-có combo box để lọc sản phẩm (tùy theo cấu trúc sản phẩm)
+-sắp xếp theo price giảm dần, tăng dần, trong khoảng giá 
+-kích thước các card sản phẩm bằng nhau, kích thước ảnh bằng nhau, có hiệu ứng cho các card( hiệu ứng hover,..), nếu description dài thì chỉ hiển thị 1 phần
+-dùng js để tự lấy các sản phẩm trong firebase Firestore (chèn ảnh chụp cấu trúc trên firestore)
+-1 card sản phẩm có : các thông tin cơ bản và nút nút  Thêm vào giỏ hàng
+-khi ấn vào nút mua hàng, thêm sản phẩm vào giỏ hàng cart trong localstorage
+-tự điều chỉnh chức năng và gia diện cho phù hợp
+
+--------------------------------------------
+Xây dựng main content trang index (của user) cho website bán đồ chơi My Empire
+
+Yêu cầu:
+- Chỉ dùng HTML, CSS, Bootstrap, JS
+- Có responsive (PC - Tablet - mobile) 
+- Gửi tách riêng file HTML, CSS, JS
+- Sử dụng tone màu phù hợp với phong cách hiện đại
+- Viết đầy đủ hiệu ứng cho các thành phần trên giao diện
+- Đảm bảo website hiển thị được font chữ tiếng Việt, không lỗi font
+- Đảm bảo CSS cho cả giao diện darkmode - lightmode
+
+Nội dung & chức năng : 
+-Có carousel gồm 3 ảnh, có thể tự động chuyển ảnh sau mỗi 3s, có nút để chuyển thủ công
+-Có 3 danh mục sản phẩm: Sản phẩm hot, sản phẩm mới, sản phẩm giảm giá. Mỗi danh mục có 1 hàng sản phẩm.
+-kích thước các card sản phẩm bằng nhau, kích thước ảnh bằng nhau, có hiệu ứng cho các card( hiệu ứng hover,..), nếu description dài thì chỉ hiển thị 1 phần
+-dùng js để tự lấy các sản phẩm trong firebase Firestore (chèn ảnh chụp cấu trúc trên firestore)
+-1 card sản phẩm có : các thông tin cơ bản và nút nút  Thêm vào giỏ hàng
+-khi ấn vào nút mua hàng, thêm sản phẩm vào giỏ hàng cart trong localstorage
+-tự điều chỉnh chức năng và gia diện cho phù hợp
+
+-----------------------------------------------------------
+Xây dựng main content trang cart (của user) cho website bán đồ chơi My Empire
+
+Yêu cầu:
+- Chỉ dùng HTML, CSS, Bootstrap, JS
+- Có responsive (PC - Tablet - mobile) 
+- Gửi tách riêng file HTML, CSS, JS
+- Sử dụng tone màu phù hợp với phong cách hiện đại
+- Viết đầy đủ hiệu ứng cho các thành phần trên giao diện
+- Đảm bảo website hiển thị được font chữ tiếng Việt, không lỗi font
+- Đảm bảo CSS cho cả giao diện darkmode - lightmode
+
+Nội dung & chức năng : 
+- Giỏ hàng 
+	+ Lấy thông tin các sản phẩm trong giỏ hàng từ localStorage cart (hiện ảnh, tên sản phẩm, số lượng) 
+	+ Có thể sửa số lượng sản phẩm, xóa sản phẩm (khi xóa cần có cảnh báo) 
+	+ Tính tổng tiền sản phẩm 
+- Thanh toán: 
+	+ Lấy thông tin user từ localstorage currentUser (username, email, phone) 
+	+ Cho phép chọn hình thức thanh toán: COD (cần nhập địa chỉ, ghi chú), thanh toán qua thẻ ngân hàng (nhập các thông tin cần thiết) và verify các trường thông tin cần thiết 
+	+ Thông báo khi ấn nút thanh toán (thành công, thất bại kèm lỗi)
+- Khi thanh toán thành công, lưu đơn hàng vào Firebase Firestore kèm theo uid/email người dùng, mỗi đơn hàng gồm 
+	+ Thông tin người dùng: email, username, uid, sđt, địa chỉ,...
+	+ Danh sách sản phẩm kèm số lượng (sản phẩm đầy đủ thông tin)
+	+ Tổng tiền đơn hàng
+	+ Ngày tạo đơn hàng
+	+ Trạng thái đơn hàng (Pending, Confirmed, Shipping, Returning, Delivered, Canceled), mặc định là pending
+-tự điều chỉnh chức năng và gia diện cho phù hợp

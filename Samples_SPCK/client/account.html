@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf4">
+  <meta name="description" content="Quản lý tài khoản My Empire, cập nhật thông tin và xem lịch sử đăng nhập.">
+  <title>Tài khoản | My Empire</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Liên kết CSS -->
+  <link href="./src/css/header-footer.css" rel="stylesheet">
+  <link rel="stylesheet" href="./src/css/account.css">
+</head>
+
+<body>
+  <!-- ============= HEADER =============== -->
+  <header id="site-header"></header>
+
+  <!-- ============= MAIN CONTENT =============== -->
+  <main class="account-page">
+    <div class="container account-container">
+      <div class="account-heading">
+        <span class="eyebrow"><i class="bi bi-stars" aria-hidden="true"></i> MY EMPIRE MEMBER</span>
+        <h1>Góc nhỏ của <span>bạn</span></h1>
+        <p>Quản lý tài khoản để mỗi lần khám phá thế giới đồ chơi đều thật dễ dàng.</p>
+      </div>
+
+      <div class="account-layout">
+        <aside class="account-aside" aria-label="Thông tin My Empire">
+          <div class="aside-illustration" aria-hidden="true">
+            <span class="toy-spark spark-one">✦</span>
+            <span class="toy-spark spark-two">✦</span>
+            <div class="toy-cube"><i class="bi bi-gift-fill"></i></div>
+            <div class="toy-ball"><i class="bi bi-circle-fill"></i></div>
+            <div class="toy-star"><i class="bi bi-star-fill"></i></div>
+          </div>
+          <div class="aside-copy">
+            <span class="aside-kicker">Chơi vui, lớn khôn</span>
+            <h2>Mỗi ngày là một cuộc phiêu lưu mới!</h2>
+            <p>Lưu lại những món đồ yêu thích và cùng bé tạo nên thật nhiều kỷ niệm đáng nhớ.</p>
+          </div>
+          <div class="aside-note">
+            <i class="bi bi-shield-check" aria-hidden="true"></i>
+            <span>Thông tin của bạn được bảo vệ an toàn.</span>
+          </div>
+        </aside>
+
+        <section class="account-card" aria-label="Khu vực tài khoản">
+          <section class="account-panel" id="login-panel" aria-labelledby="login-title">
+            <div class="panel-heading">
+              <span class="panel-icon"><i class="bi bi-person-check" aria-hidden="true"></i></span>
+              <div>
+                <span class="panel-kicker">Chào mừng trở lại</span>
+                <h2 id="login-title">Đăng nhập</h2>
+              </div>
+            </div>
+            <p class="panel-intro">Đăng nhập để tiếp tục hành trình khám phá của bạn.</p>
+
+            <form id="login-form" novalidate>
+              <div class="form-field">
+                <label for="login-email">Địa chỉ email</label>
+                <div class="input-wrap">
+                  <i class="bi bi-envelope" aria-hidden="true"></i>
+                  <input id="login-email" name="email" type="email" autocomplete="email"
+                    placeholder="ban@email.com" required>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="login-password">Mật khẩu</label>
+                <div class="input-wrap">
+                  <i class="bi bi-lock" aria-hidden="true"></i>
+                  <input id="login-password" name="password" type="password" autocomplete="current-password"
+                    placeholder="Nhập mật khẩu" required>
+                  <button class="password-toggle" type="button" data-password-toggle="login-password"
+                    aria-label="Hiện mật khẩu"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                </div>
+              </div>
+              <p class="form-message" id="login-message" aria-live="polite"></p>
+              <button class="btn-primary-account w-100" type="submit">
+                <span>Đăng nhập</span><i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </button>
+            </form>
+
+            <div class="form-divider"><span>hoặc tiếp tục với</span></div>
+            <button class="btn-google w-100" id="google-login" type="button">
+              <span class="google-mark" aria-hidden="true">G</span>
+              <span>Đăng nhập bằng Google</span>
+            </button>
+            <p class="switch-prompt">Chưa có tài khoản?
+              <button class="text-button" type="button" data-show-panel="register">Tạo tài khoản</button>
+            </p>
+          </section>
+
+          <section class="account-panel" id="register-panel" aria-labelledby="register-title" hidden>
+            <div class="panel-heading">
+              <span class="panel-icon"><i class="bi bi-person-plus" aria-hidden="true"></i></span>
+              <div>
+                <span class="panel-kicker">Gia nhập hội bạn nhỏ</span>
+                <h2 id="register-title">Tạo tài khoản</h2>
+              </div>
+            </div>
+            <p class="panel-intro">Tạo tài khoản để lưu lại những điều bạn yêu thích.</p>
+
+            <form id="register-form" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="register-username">Tên người dùng</label>
+                  <div class="input-wrap">
+                    <i class="bi bi-person" aria-hidden="true"></i>
+                    <input id="register-username" name="username" type="text" minlength="3"
+                      autocomplete="username" placeholder="Ít nhất 3 ký tự" required>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="register-email">Địa chỉ email</label>
+                  <div class="input-wrap">
+                    <i class="bi bi-envelope" aria-hidden="true"></i>
+                    <input id="register-email" name="email" type="email" autocomplete="email"
+                      placeholder="ban@email.com" required>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="register-phone">Số điện thoại</label>
+                  <div class="input-wrap">
+                    <i class="bi bi-telephone" aria-hidden="true"></i>
+                    <input id="register-phone" name="phone" type="tel" autocomplete="tel"
+                      placeholder="09xx xxx xxx" required>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="register-dob">Ngày sinh</label>
+                  <div class="input-wrap">
+                    <i class="bi bi-calendar-heart" aria-hidden="true"></i>
+                    <input id="register-dob" name="dob" type="date" autocomplete="bday" required>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="register-password">Mật khẩu</label>
+                  <div class="input-wrap">
+                    <i class="bi bi-lock" aria-hidden="true"></i>
+                    <input id="register-password" name="password" type="password" autocomplete="new-password"
+                      placeholder="Ít nhất 6 ký tự" required>
+                    <button class="password-toggle" type="button" data-password-toggle="register-password"
+                      aria-label="Hiện mật khẩu"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                  </div>
+                  <small class="field-hint">Gồm chữ hoa, chữ thường và số.</small>
+                </div>
+                <div class="form-field">
+                  <label for="register-confirm-password">Xác nhận mật khẩu</label>
+                  <div class="input-wrap">
+                    <i class="bi bi-lock-fill" aria-hidden="true"></i>
+                    <input id="register-confirm-password" name="confirmPassword" type="password"
+                      autocomplete="new-password" placeholder="Nhập lại mật khẩu" required>
+                    <button class="password-toggle" type="button" data-password-toggle="register-confirm-password"
+                      aria-label="Hiện mật khẩu"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                  </div>
+                </div>
+              </div>
+              <label class="terms-check">
+                <input id="register-terms" name="terms" type="checkbox" required>
+                <span class="custom-check" aria-hidden="true"><i class="bi bi-check"></i></span>
+                <span>Tôi đồng ý với <a href="faq.html">Điều khoản sử dụng</a> và chính sách của My Empire.</span>
+              </label>
+              <p class="form-message" id="register-message" aria-live="polite"></p>
+              <button class="btn-primary-account w-100" type="submit">
+                <span>Tạo tài khoản</span><i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </button>
+            </form>
+            <p class="switch-prompt">Đã có tài khoản?
+              <button class="text-button" type="button" data-show-panel="login">Đăng nhập</button>
+            </p>
+          </section>
+
+          <section class="account-panel profile-panel" id="profile-panel" aria-labelledby="profile-title" hidden>
+            <div class="profile-topline">
+              <div class="panel-heading">
+                <span class="panel-icon"><i class="bi bi-person-vcard" aria-hidden="true"></i></span>
+                <div>
+                  <span class="panel-kicker">Khu vực thành viên</span>
+                  <h2 id="profile-title">Tài khoản của bạn</h2>
+                </div>
+              </div>
+              <span class="member-badge"><i class="bi bi-patch-check-fill" aria-hidden="true"></i> Thành viên</span>
+            </div>
+            <p class="panel-intro">Thông tin của bạn tại My Empire.</p>
+
+            <div class="profile-summary">
+              <div class="profile-avatar" id="profile-avatar" aria-hidden="true">M</div>
+              <div>
+                <h3 id="profile-name">Thành viên My Empire</h3>
+                <p id="profile-email"></p>
+              </div>
+            </div>
+
+            <div class="profile-details" id="profile-details">
+              <div class="detail-row">
+                <span><i class="bi bi-person" aria-hidden="true"></i> Tên người dùng</span>
+                <strong id="profile-username">—</strong>
+              </div>
+              <div class="detail-row">
+                <span><i class="bi bi-telephone" aria-hidden="true"></i> Số điện thoại</span>
+                <strong id="profile-phone">—</strong>
+              </div>
+              <div class="detail-row">
+                <span><i class="bi bi-calendar-heart" aria-hidden="true"></i> Ngày sinh</span>
+                <strong id="profile-dob">—</strong>
+              </div>
+              <div class="detail-row">
+                <span><i class="bi bi-clock-history" aria-hidden="true"></i> Đăng nhập gần nhất</span>
+                <strong id="profile-last-login">—</strong>
+              </div>
+            </div>
+
+            <form id="profile-edit-form" class="profile-edit-form" hidden novalidate>
+              <div class="form-field">
+                <label for="edit-username">Tên người dùng</label>
+                <div class="input-wrap">
+                  <i class="bi bi-person" aria-hidden="true"></i>
+                  <input id="edit-username" name="username" type="text" minlength="3" required>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="edit-phone">Số điện thoại</label>
+                <div class="input-wrap">
+                  <i class="bi bi-telephone" aria-hidden="true"></i>
+                  <input id="edit-phone" name="phone" type="tel" required>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="edit-dob">Ngày sinh</label>
+                <div class="input-wrap">
+                  <i class="bi bi-calendar-heart" aria-hidden="true"></i>
+                  <input id="edit-dob" name="dob" type="date" required>
+                </div>
+              </div>
+              <p class="form-message" id="profile-message" aria-live="polite"></p>
+            </form>
+            <p class="form-message" id="profile-status" aria-live="polite"></p>
+            <div class="profile-actions">
+              <button class="btn-secondary-account" id="edit-profile" type="button">
+                <i class="bi bi-pencil-square" aria-hidden="true"></i><span>Chỉnh sửa</span>
+              </button>
+              <button class="btn-primary-account" id="save-profile" type="submit" form="profile-edit-form" hidden>
+                <i class="bi bi-check2" aria-hidden="true"></i><span>Lưu thay đổi</span>
+              </button>
+              <button class="btn-secondary-account" id="cancel-edit" type="button" hidden>Hủy</button>
+              <button class="btn-logout" id="logout-button" type="button">
+                <i class="bi bi-box-arrow-right" aria-hidden="true"></i><span>Đăng xuất</span>
+              </button>
+            </div>
+          </section>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============= FOOTER =============== -->
+  <footer id="site-footer"></footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Liên kết JS -->
+  <script src="src/js/header-footer.js"></script>
+  <script type="module" src="./src/js/account.js"></script>
+</body>
+
+</html>
